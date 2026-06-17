@@ -33,6 +33,7 @@ body {
 
 /* centered single column — fits the viewport, no page scroll ------------- */
 .wrap {
+  position: relative;
   min-height: 100vh;
   width: min(560px, calc(100vw - 32px));
   margin: 0 auto;
@@ -51,11 +52,70 @@ body {
   flex-direction: column;
 }
 
+.intro__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1px solid var(--ink-faint);
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+
 .title {
   margin: 0;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+/* github stars tracker ---------------------------------------------------- */
+.foot {
+  margin-top: 22px;
+}
+.ghstars {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 11px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.ghstars:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+.ghstars__logo {
+  width: 15px;
+  height: 15px;
+}
+.ghstars__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ghstars__star {
+  width: 12px;
+  height: 12px;
+  color: #e3a008;
 }
 
 .desc {
