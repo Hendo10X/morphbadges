@@ -1,0 +1,211 @@
+/* ============================================================================
+   morphbadges — landing (minimal, centered)
+   Geist for text, JetBrains Mono for code & badges.
+   ========================================================================== */
+
+:root {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ink: #1c1917;
+  --ink-soft: #78716c;
+  --ink-faint: #a8a29e;
+  --box: #f5f5f4;
+  --box-2: #efedeb;
+  --line: #e7e5e4;
+
+  /* component theming — motion timing is driven by Motion via the `duration`
+     prop, so only the palette ink + font are set here. */
+  --mb-ink: var(--ink);
+  --mb-font: var(--font-mono);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* centered single column — fits the viewport, no page scroll ------------- */
+.wrap {
+  min-height: 100vh;
+  width: min(560px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* intro: narrow, like the screenshot ------------------------------------- */
+.intro {
+  width: 320px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.desc {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* install snippet with package-manager tabs ------------------------------- */
+.install {
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--box);
+}
+.install__tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--box-2);
+}
+.tab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.tab:hover { color: var(--ink-soft); }
+.tab--on { color: var(--ink); background: #fff; }
+.install__copy {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.install__copy:hover { color: var(--ink); }
+.install__cmd {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  padding: 11px 13px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.install__prompt { color: var(--ink-faint); margin-right: 4px; }
+
+/* the live demo: badges that morph — single horizontal line, no wrapping --- */
+.demo {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  /* demo badges use Geist (the UI font), not the mono used elsewhere */
+  --mb-font: var(--font-sans);
+}
+
+/* playback controls ------------------------------------------------------- */
+.controls {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ctrl {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.ctrl:hover { color: var(--ink); border-color: var(--ink-faint); }
+.speeds {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--box-2);
+}
+.speed {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.speed:hover { color: var(--ink-soft); }
+.speed--on {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+}
+
+/* usage — full width of the column (wider than the intro) so code reads well */
+.usage {
+  margin-top: 34px;
+  width: 100%;
+}
+.usage h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.code {
+  margin: 0;
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  overflow-x: auto;
+}
+.code code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre;
+}
+
+/* narrow screens ---------------------------------------------------------- */
+@media (max-width: 600px) {
+  .demo { flex-wrap: wrap; } /* let badges wrap rather than overflow a phone */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+}

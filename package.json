@@ -1,0 +1,16 @@
+{
+  "name": "morphbadges-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Morphbadges — a dynamic state-based badge that smoothly morphs between states.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/landing dev",
+    "build:lib": "bun run --cwd packages/morphbadges build",
+    "build:landing": "bun run --cwd apps/landing build",
+    "build": "bun run build:lib && bun run build:landing"
+  }
+}
